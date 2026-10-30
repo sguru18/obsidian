@@ -5,7 +5,12 @@ ch4
 - labeling (hand labeling = SLOW and not private, natural labels are convenient and are good to start from)
 - data lineage is important, ie. to distinguish quality old data vs less good new data, or see biases
 - turning software features ie. reactions into feedback is cool and implicit labels ie. not reacting to a rec and user actions in general as feedback on ML. very easy now to see how facebook can optimize for reactivity lmao so straightforward
-- window length refers to how quickly you get user feedback to make a label. ie very quick for a youtube rec or longer for fraud detection. but you probably want some labels quickly to iterate model (stopped on p.126)
+- window length refers to how quickly you get user feedback to make a label. ie very quick for a youtube rec or longer for fraud detection. but you probably want some labels quickly to iterate model 
+- weak supervision, semi-supervision, transfer learning, and active learning combat the lack of labels issue
+	- weak supervision = use labeling functions that encode heuristics, debug these until they are somewhat alright. programmatic labeling. requires domain expertise for sure, but viable with a small and disjoint label space I guess
+	- semi supervision = train on a small set of labeled data, use this model to label more data, and continue. self-training, sounds super sus and risky for overfitting
+	- transfer learning = use a previously trained model for something else, usually a something else with little labeled data. can fine tune as well
+	- active learning = label specific samples that is most impactful for the model according to some evaluation ie. label whatever your model is least certain about. very cool with real-time data to tackle distribution shift. needs ground truths though
 
 ch3
 - many data types (user input, user behavior, system logs, internal data like inventory or sales, third party data ie. web habits for a certain demographic group) that can be used
