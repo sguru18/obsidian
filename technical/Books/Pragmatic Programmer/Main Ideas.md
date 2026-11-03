@@ -26,10 +26,14 @@ Just generally refine your communication style
 
 Nothing is more dangerous than an idea if it’s the only one you have. this is funny
 
-Prototyping = the intelligence gathering before firing a tracer bullet, very limited and self contained, made to answer a narrow set of questions. Tracer code = lean but complete code, forms a framework that things are added to. Never disposed
+Prototyping = the intelligence gathering before firing a tracer bullet, very disposable and self contained, made to answer a narrow set of questions. Tracer code = lean but complete code, forms a framework that things are added to. Never disposed
 
 SWIG lets you call C/C++ functions directly from python or other higher level langs. very cool
 
 why are they talking about context free grammars lol. pretty funny I can't imaging writing one out and making a mini language, isn't this what pseudocode is for?? not lean at all 
 
-stopped at estimating
+estimating is essentially important to enact amdahl's law both for systems and processes
+
+code generators is curious, like actual ones not LLMs
+
+stopped at p 106 in preview
