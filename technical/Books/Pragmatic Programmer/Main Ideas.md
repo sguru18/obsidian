@@ -34,6 +34,18 @@ why are they talking about context free grammars lol. pretty funny I can't imagi
 
 estimating is essentially important to enact amdahl's law both for systems and processes
 
-code generators is curious, like actual ones not LLMs
+code generators is curious, like actual ones not LLMs. is the best example db schema generation for backend language?
 
-stopped at p 106 in preview
+**DBC (design by contract)** is very true. verification is just more difficult now. this in turn is maybe because of time needed to specify guarantees to chance of error to magnitude of error ratios. 
+- goes hand in hand with abstraction
+
+assertions = my code messed something up. 
+error catching = the outside world messed something up and gave it to my correct code. 
+- exceptions are a method for error handling, better if very deep or is genuinely exceptional like very strange 
+
+RAII is a strong version of start what you finish
+- loved learning RAII it is intuitive and clicked well for me, but the book doesn't talk ab it
+- I think this is likely true of many other parts of it as well, many concepts exist at further technical levels but this is language-agnostic and about concepts 
+
+
+stopped at p156 nest allocations
