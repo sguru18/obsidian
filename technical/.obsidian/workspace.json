@@ -153,12 +153,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Books/Pragmatic Programmer/Main Ideas.md",
+                "file": "Books/ML Systems (Chip Huyen)/main ideas.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Main Ideas"
+              "title": "main ideas"
             }
           }
         ],
@@ -330,8 +330,8 @@
   },
   "active": "0a576f0577bab004",
   "lastOpenFiles": [
-    "Books/Gita/Gita for Children.md",
     "Books/Pragmatic Programmer/Main Ideas.md",
+    "Books/Gita/Gita for Children.md",
     "Books/Pragmatic Programmer",
     "Books/Untitled.md",
     "Books/ML Systems (Chip Huyen)/main ideas.md",

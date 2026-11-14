@@ -1,3 +1,19 @@
+ch6: model dev + offline evaluation
+
+ch5: feature engineering. lol fade wtf is an interpretable model anyway 
+- = choosing what information to use and how to extract it into a manner that is usable by the model
+- missing not at random vs. missing at random vs. missing completely at random
+	- not all missing values are the same
+- feature scaling is very important and relatively simple but often overlooked
+- "ML models tend to struggle with features that follow a skewed distribution" - good to know. also "neural networks don't work well with inputs that aren't unit variance"
+- it is difficult to encode categorical features if production might see new categories that did not exist in training. i.e. brands on amazon. but there are tricks
+- positional embeddings relevant if things have an order but alg does not respect it inherently i.e. transformer. "Fourier features have been shown to improve models’ performance for tasks that take in coordinates (or positions) as inputs." very curious
+- data leakage = "a form of the label leaks into the set of features used for making predictions, and this info is not available during inference"
+	- unfortunately all the default examples are medical lol
+	- figure out if any information is going into the model that will not be available at inference time. much of it relies on understanding how the data was generated i.e. two images of a patient 5 seconds apart need to stay in the same split obviously
+- new features should be evaluated by importance to the model and generalization (will it be available in production). interpretability packages are useful as well
+- intuition. clear thinking and iteration
+
 ch4
 - sampling (simple random vs. nonprobability = anything not random and instead based on some criteria ie. stratified, convenience, expert, reservoir sampling is very cool)
 	- reservoir samplling is for streaming data: ensure equal probability of choosing the new item without knowing how many items you will see. keep a reservoir of the first k elements, and then generate a random number x from 1 thru n with a running total n. if 1 <= x <= k, replace item x. provably every element has a k/n chance of being in the reservoir
@@ -11,6 +27,10 @@ ch4
 	- semi supervision = train on a small set of labeled data, use this model to label more data, and continue. self-training, sounds super sus and risky for overfitting
 	- transfer learning = use a previously trained model for something else, usually a something else with little labeled data. can fine tune as well
 	- active learning = label specific samples that is most impactful for the model according to some evaluation ie. label whatever your model is least certain about. very cool with real-time data to tackle distribution shift. needs ground truths though
+- class imbalance is buns, need to ensure good performance on the more important/costly classes even if it hurts overall performance
+	- can be affected at the metric level, data level (change the distribution), or alg level. class-balanced and focal loss return! everything follows from intuition
+- data augmentation is relevant in non imaging based models as well
+	- very interesting that changing just 1 pixel misclassifies 16% of imagenet test
 
 ch3
 - many data types (user input, user behavior, system logs, internal data like inventory or sales, third party data ie. web habits for a certain demographic group) that can be used
