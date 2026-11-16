@@ -1,4 +1,34 @@
 ch6: model dev + offline evaluation
+- my intuition for common problems and suitable algs is not as good as it could be i.e. abnormality detection
+- always always compare a method's assumptions to your data first. start small. use a random seed and versioning obvi
+- "ensemble methods such as boosting, together with resampling, have shown to help with imbalanced datasets" curious
+	- bagging = sample w/replacement to make N sub-datasets, and train N sub-classifiers that aggregate into one classifier
+	- boosting = weight misclassified samples higher in the next classifier, average results
+	- stacking = train base learners and then a meta-learner to learn from what they learned and how they fit together
+		- comp bio proj used this to fuse GAT + plmNN, very good intuition because its not obvious how structure + sequence fit together maybe
+- overfitting a single batch of data is an interesting check to see if model is doing what its supposed to. 
+- gradient checkpointing: only store activations at certain points, during backward pass just rerun forward pass from closest checkpoint to get gradients. covered in 498 but didn't rly click. 
+	- used for combatting instability from too small of batch sizes
+- Parallelism (also covered in 498!) 
+	- **data parallelism:** split the data up, train separately, and accumulate gradients. sync means stragglers, but async means staleness. main worker has a higher load as well. **benefit is training speed**, because more data is consumed simultaneously. assumes model can fit on GPU though
+	- **model parallelism:** **model is too large for one machine**, so put different parts of the model on different machines. **helps memory** but not necessarily parallel computation right away. splitting horizontally (layers stay intact) needs pipeline parallelism, and vertically needs tensor parallelism. both need high eng effort comparatively
+		- **pipeline parallelism:** model layers are split onto different machines. this splits computations into pieces so that more pieces of the model (more machines) can work simultaneously. more saturation, less bubbles. **scales throughput**
+		- **tensor parallelism:** model layers themselves are split, i.e. weight and bias matrices. **helps latency** and so effects a quicker response time. does not scale with machines bc limited by intra-node communication bandwidth 
+	- in practice you usually use a big mix
+	- ZeRO optimizer paper from 498 speeds up DP by splitting optimizer state and optionally more of the model, so modelP on top of dataP, saves memory without too much more communication.
+		- i remember writing this paper summary but didn't internalize importance. it's so intuitive though it's beautiful
+		- this is pytorch's fully sharded data parallel feature. wow extremely cool
+- wtfff learned optimizer?? learn how much to update the weights?? sounds so sus but architectural search overall seems so cool. i wonder where this has come since writing of the book
+	- supernet once-for-all lmao 😭 
+	- autoML has transitioned after time of writing to using proxies to predict instead of spamming GPUs trying a bunch of stuff
+	- LMAO counting number of FLOPs in a network has stronger correlation than the fancy proxies that's so funny
+- autoML in industry is moreso for quick baselines and hyperparameter tuning, not experimental architectures. data > arch in industry, meaning fixing your data usually moves the business needle more than convoluted arch changes 
+	- makes sense, there are so many other pieces of the process than just alg in industry that it doesn't make sense to put such a disproportionate amount of effort into using something like this
+
+stopped at model offline evaluation
+
+
+
 
 ch5: feature engineering. lol fade wtf is an interpretable model anyway 
 - = choosing what information to use and how to extract it into a manner that is usable by the model
@@ -14,7 +44,7 @@ ch5: feature engineering. lol fade wtf is an interpretable model anyway
 - new features should be evaluated by importance to the model and generalization (will it be available in production). interpretability packages are useful as well
 - intuition. clear thinking and iteration
 
-ch4
+ch4: training data
 - sampling (simple random vs. nonprobability = anything not random and instead based on some criteria ie. stratified, convenience, expert, reservoir sampling is very cool)
 	- reservoir samplling is for streaming data: ensure equal probability of choosing the new item without knowing how many items you will see. keep a reservoir of the first k elements, and then generate a random number x from 1 thru n with a running total n. if 1 <= x <= k, replace item x. provably every element has a k/n chance of being in the reservoir
 	- importance sampling lets you sample from an unknown/expensive distribution via a known/cheap distribution using the relation b/w the two. ie reward policy output from a new action without going all the way to end of time horizon after new action OR ie. correcting for sample bias using relative populations if you surveyed all younger but know how younger relate to older
@@ -32,7 +62,7 @@ ch4
 - data augmentation is relevant in non imaging based models as well
 	- very interesting that changing just 1 pixel misclassifies 16% of imagenet test
 
-ch3
+ch3: data engineering fundamentals
 - many data types (user input, user behavior, system logs, internal data like inventory or sales, third party data ie. web habits for a certain demographic group) that can be used
 - many formats (CSV, Parquet for column-major to read features easily and binary (smaller and faster to unload bc utilizes cache well without jumping around memory))
 - ludwig and h2o autoML are declarative ml systems, declare the inputs and the task and it comes up with a model to use... cool but seems kinda counter, removes all role of a domain expert's intuition and judgement, also does not help with anything else like monitoring or maintenance
@@ -41,7 +71,7 @@ ch3
 - data can be moved through service (REST, RPC) or real-time transport (message queue or pubsub model)
 - stream features = get from rapidly changing data, batch features = computed less frequently in bulk. systems often have both
 
-ch2 
+ch2: intro to ml sys design
 - hierarchical classification is useful for high cardinality problems (large number of classes)
 - multilabel stuff, there is a section in [[ml fundamentals]] on this
 - multi-objective ML can benefit from 1 model per loss and combine model results instead of combining loss first and then 1 model
@@ -51,6 +81,6 @@ ch2
 - highly iterative process
 - question of data vs mind (algorithms). i feel like data wins has to contain patterns to be picked up on and represent enough of everything that has to be learned yk
 
-ch1
+ch1: overview of ML
 - academia vs industry vary largely in different stakeholder requirements, computational priority, capital, data properties, and interpretability requirements
 - studying algs is such a small piece of the puzzle relative to the big picture, which includes deployment, observability/monitoring, maintenance, infra, data stack, etc
