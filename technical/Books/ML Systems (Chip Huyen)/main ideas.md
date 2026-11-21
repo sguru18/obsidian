@@ -1,6 +1,15 @@
+ch7: model deployment and prediction service
+- batch prediction only with batch features = stale features, computed prior in groups 
+- online prediction with batch features = stale features but computed on demand
+	- useful if input space is massive and relatively sparse compared to realized inputs
+- online prediction = uses batch and/or streaming features
+- batch prediction is cool, but is usually for when online is too expensive or slow or use case is not critical enough
+- unifying batch processing and stream processing is interesting. 
+stopped at model compression
+
 ch6: model dev + offline evaluation
 - my intuition for common problems and suitable algs is not as good as it could be i.e. abnormality detection
-- always always compare a method's assumptions to your data first. start small. use a random seed and versioning obvi
+- always always compare a method's assumptions to your data first. start simple. use a random seed and versioning obvi
 - "ensemble methods such as boosting, together with resampling, have shown to help with imbalanced datasets" curious
 	- bagging = sample w/replacement to make N sub-datasets, and train N sub-classifiers that aggregate into one classifier
 	- boosting = weight misclassified samples higher in the next classifier, average results
@@ -24,11 +33,10 @@ ch6: model dev + offline evaluation
 	- LMAO counting number of FLOPs in a network has stronger correlation than the fancy proxies that's so funny
 - autoML in industry is moreso for quick baselines and hyperparameter tuning, not experimental architectures. data > arch in industry, meaning fixing your data usually moves the business needle more than convoluted arch changes 
 	- makes sense, there are so many other pieces of the process than just alg in industry that it doesn't make sense to put such a disproportionate amount of effort into using something like this
-
-stopped at model offline evaluation
-
-
-
+-  “all models are wrong, but some are useful.” haha
+- always compare metrics to a baseline
+- calibration important! how exactly to calibrate neural nets?
+- evaluation by slices = which subsets of data is performance most critical on. aggregation hides slice level metrics
 
 ch5: feature engineering. lol fade wtf is an interpretable model anyway 
 - = choosing what information to use and how to extract it into a manner that is usable by the model
