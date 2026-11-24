@@ -2,10 +2,15 @@ ch7: model deployment and prediction service
 - batch prediction only with batch features = stale features, computed prior in groups 
 - online prediction with batch features = stale features but computed on demand
 	- useful if input space is massive and relatively sparse compared to realized inputs
-- online prediction = uses batch and/or streaming features
+- online prediction = uses batch and/or streaming features = features computed from incoming data
 - batch prediction is cool, but is usually for when online is too expensive or slow or use case is not critical enough
 - unifying batch processing and stream processing is interesting. 
-stopped at model compression
+- some model compression methods = low rank approximation, pruning (making some nodes 0), quantization, knowledge distillation (make a student model)
+- network latency often hurts you much more than computation latency. seeing this with editable gating haha
+- edge devices and ML chips are curious. this is exactly etched lol
+- intermediate representations live between framework code i.e. pytorch and hardware machine code. so hardware developers just need to support this instead of every individual framework
+- hardware aware model optimization is deep. 498 adjacent stuff. i.e. nvidia figures out ways to make resnet-50 run really fast on ___ nvidia system. ML can be used to optimize the computation graphs of ML models haha
+- stopped at ml in browsers
 
 ch6: model dev + offline evaluation
 - my intuition for common problems and suitable algs is not as good as it could be i.e. abnormality detection
