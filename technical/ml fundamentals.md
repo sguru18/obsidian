@@ -1,5 +1,14 @@
 it's funny that I'm writing this but I'm finding that as I read, I'm having to stop to look up many terms that I should have better understandings of by this point but don't. so i'll write them down here to better remember them and review when needed
 
+**rotating vectors inside attention (RoPE)**
+- how modern LLMs do positional embeddings
+- self-attention in transformers does not depend on order for the sake of speed, so man bites dog == dog bites man
+- then when attention dots these rotated vectors, it gets information about relative distance as well as meaning. very cool
+
+**data distributions**
+- an inherent assumption in standard training is that unseen data comes from the same distribution as the training data
+- very obvious but never really read it stated anywhere until now
+
 **GATs**
 - burned so much time today reading through stuff for 498 project idea but has given me a much better understanding of these things
 - far too expensive computationally on dense graphs bc attention scales with number of edges, and is redone on every pass (n-hop)

@@ -1,3 +1,9 @@
+ch8: data distribution shifts + monitoring
+- degenerate feedback loops are a little curious basically model's decisions influence user behavior, which makes those decisions more prevalent artificially. 
+	- ie. ranking certain movies, highly, users click them more because they are higher, model thinks these are super popular, ranks even higher. in reality, maybe the same as something just under it, but was clicked more so now it's moving up. obscure. can then use position as a feature 
+- data distribution shifts are sometimes not even data distribution shifts. they could just be things like data pipeline bugs or missing values treated incorrectly. necessitates monitoring across the pipeline
+stopped at data distribution shifts
+
 ch7: model deployment and prediction service
 - batch prediction only with batch features = stale features, computed prior in groups 
 - online prediction with batch features = stale features but computed on demand
@@ -10,7 +16,6 @@ ch7: model deployment and prediction service
 - edge devices and ML chips are curious. this is exactly etched lol
 - intermediate representations live between framework code i.e. pytorch and hardware machine code. so hardware developers just need to support this instead of every individual framework
 - hardware aware model optimization is deep. 498 adjacent stuff. i.e. nvidia figures out ways to make resnet-50 run really fast on ___ nvidia system. ML can be used to optimize the computation graphs of ML models haha
-- stopped at ml in browsers
 
 ch6: model dev + offline evaluation
 - my intuition for common problems and suitable algs is not as good as it could be i.e. abnormality detection
@@ -24,7 +29,7 @@ ch6: model dev + offline evaluation
 - gradient checkpointing: only store activations at certain points, during backward pass just rerun forward pass from closest checkpoint to get gradients. covered in 498 but didn't rly click. 
 	- used for combatting instability from too small of batch sizes
 - Parallelism (also covered in 498!) 
-	- **data parallelism:** split the data up, train separately, and accumulate gradients. sync means stragglers, but async means staleness. main worker has a higher load as well. **benefit is training speed**, because more data is consumed simultaneously. assumes model can fit on GPU though
+	- **data parallelism:** give each device the whole model, split the data up, train separately, and accumulate gradients. sync means stragglers, but async means staleness. main worker has a higher load as well. **benefit is training speed**, because more data is consumed simultaneously. assumes model can fit on GPU though
 	- **model parallelism:** **model is too large for one machine**, so put different parts of the model on different machines. **helps memory** but not necessarily parallel computation right away. splitting horizontally (layers stay intact) needs pipeline parallelism, and vertically needs tensor parallelism. both need high eng effort comparatively
 		- **pipeline parallelism:** model layers are split onto different machines. this splits computations into pieces so that more pieces of the model (more machines) can work simultaneously. more saturation, less bubbles. **scales throughput**
 		- **tensor parallelism:** model layers themselves are split, i.e. weight and bias matrices. **helps latency** and so effects a quicker response time. does not scale with machines bc limited by intra-node communication bandwidth 
