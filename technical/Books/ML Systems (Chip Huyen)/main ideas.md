@@ -2,7 +2,10 @@ ch8: data distribution shifts + monitoring
 - degenerate feedback loops are a little curious basically model's decisions influence user behavior, which makes those decisions more prevalent artificially. 
 	- ie. ranking certain movies, highly, users click them more because they are higher, model thinks these are super popular, ranks even higher. in reality, maybe the same as something just under it, but was clicked more so now it's moving up. obscure. can then use position as a feature 
 - data distribution shifts are sometimes not even data distribution shifts. they could just be things like data pipeline bugs or missing values treated incorrectly. necessitates monitoring across the pipeline
-stopped at data distribution shifts
+- there are types of data distribution shifts, not always immediately relevant though bc kinda hard to determine this is the cause first, and then attributing types is not super practical. but human errors are also paramount and so real data shift should never be assumed
+- helps the most to monitor distributions, most importantly the inputs
+- two sample tests are sometimes useful, and lower dimensionality also helps. simplicity i suppose would be an apt summary
+stopped at monitoring and observability
 
 ch7: model deployment and prediction service
 - batch prediction only with batch features = stale features, computed prior in groups 
@@ -36,6 +39,7 @@ ch6: model dev + offline evaluation
 	- in practice you usually use a big mix
 	- ZeRO optimizer paper from 498 speeds up DP by splitting optimizer state and optionally more of the model, so modelP on top of dataP, saves memory without too much more communication.
 		- i remember writing this paper summary but didn't internalize importance. it's so intuitive though it's beautiful
+		- need to drill in reduce-scatter and all-gather definitions
 		- this is pytorch's fully sharded data parallel feature. wow extremely cool
 - wtfff learned optimizer?? learn how much to update the weights?? sounds so sus but architectural search overall seems so cool. i wonder where this has come since writing of the book
 	- supernet once-for-all lmao 😭 
