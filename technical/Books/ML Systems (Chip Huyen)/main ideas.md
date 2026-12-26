@@ -1,11 +1,19 @@
+ch9: continual learning and test in production
+- stateful training = model starts from a checkpoint and continues training on new data
+- usually data iteration, not model iteration most useful when you need quick adaptations to large, rare events
+- needs fresh data access and potentially streaming services even for microbatches bc time to upload and pull from warehouse might be substantial. labeling can be costly in time as well if at all possible like some natural labels require time. also evaluation i.e. need sufficient number of fraud transactions to occur to A/B test new model
+- difference between automated stateful retraining + continual learning is automatic detection of the points at which retraining needs to occur instead of using a set schedule
+stopped at how often to update your models
+
 ch8: data distribution shifts + monitoring
 - degenerate feedback loops are a little curious basically model's decisions influence user behavior, which makes those decisions more prevalent artificially. 
 	- ie. ranking certain movies, highly, users click them more because they are higher, model thinks these are super popular, ranks even higher. in reality, maybe the same as something just under it, but was clicked more so now it's moving up. obscure. can then use position as a feature 
 - data distribution shifts are sometimes not even data distribution shifts. they could just be things like data pipeline bugs or missing values treated incorrectly. necessitates monitoring across the pipeline
 - there are types of data distribution shifts, not always immediately relevant though bc kinda hard to determine this is the cause first, and then attributing types is not super practical. but human errors are also paramount and so real data shift should never be assumed
 - helps the most to monitor distributions, most importantly the inputs
-- two sample tests are sometimes useful, and lower dimensionality also helps. simplicity i suppose would be an apt summary
-stopped at monitoring and observability
+- two sample tests are sometimes useful to detect differing source distributions, and lower dimensionality also helps. simplicity i suppose would be an apt summary
+- observability = setting up the system in such a way to see inside, monitoring = tracking, measuring, logging, etc. different things
+	- observability makes the assumption that the internal state of a system can be inferred from knowledge of its external outputs. intuitively this seems like perhaps a more important idea but it is not emphasized as such nor is it clicking immediately as to why  
 
 ch7: model deployment and prediction service
 - batch prediction only with batch features = stale features, computed prior in groups 

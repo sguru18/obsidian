@@ -1,5 +1,8 @@
 it's funny that I'm writing this but I'm finding that as I read, I'm having to stop to look up many terms that I should have better understandings of by this point but don't. so i'll write them down here to better remember them and review when needed
 
+**Kalman filters look cool**
+- used to evaluate the hidden state of a system given only measurements of the system containing inaccuracies 
+
 **rotating vectors inside attention (RoPE)**
 - how modern LLMs do positional embeddings
 - self-attention in transformers does not depend on order for the sake of speed, so man bites dog == dog bites man
