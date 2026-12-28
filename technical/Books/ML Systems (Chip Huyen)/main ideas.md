@@ -1,9 +1,17 @@
+ch10: infrastructure + tooling for MLOps
+
 ch9: continual learning and test in production
 - stateful training = model starts from a checkpoint and continues training on new data
 - usually data iteration, not model iteration most useful when you need quick adaptations to large, rare events
 - needs fresh data access and potentially streaming services even for microbatches bc time to upload and pull from warehouse might be substantial. labeling can be costly in time as well if at all possible like some natural labels require time. also evaluation i.e. need sufficient number of fraud transactions to occur to A/B test new model
 - difference between automated stateful retraining + continual learning is automatic detection of the points at which retraining needs to occur instead of using a set schedule
-stopped at how often to update your models
+- how often to update your models is largely answered by how much value is gained by the model being on fresher data. intuitive 
+- shadow deployment is cracked, deploy new model alongside old one and run inference on both but only server the prediction from old model until new one is validated
+- bandits are an interesting class of algorithms, used to maximize payout while exploring which models (slot machines) to use to get the best result
+- bandit feedback = partial feedback, results for some but not necessarily for others
+	- just like the gating problem at teiko!
+	- contextual bandit algorithms balance showing users things they will like known from data acquired with things they might like to fill data holes
+	- exploration-exploitation tradeoff
 
 ch8: data distribution shifts + monitoring
 - degenerate feedback loops are a little curious basically model's decisions influence user behavior, which makes those decisions more prevalent artificially. 
