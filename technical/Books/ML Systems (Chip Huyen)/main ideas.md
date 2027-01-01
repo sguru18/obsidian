@@ -1,4 +1,8 @@
 ch10: infrastructure + tooling for MLOps
+- fb in 2014 was generating 4mil gb of data per day. that's insane
+- infra = {storage + compute, resource management (schedule + manage workflows), ML platform (monitoring tools), dev environment}
+- FLOP utilization rate is perhaps the most important evaluation for a workload
+stopped at from dev to prod: containers
 
 ch9: continual learning and test in production
 - stateful training = model starts from a checkpoint and continues training on new data
@@ -10,7 +14,7 @@ ch9: continual learning and test in production
 - bandits are an interesting class of algorithms, used to maximize payout while exploring which models (slot machines) to use to get the best result
 - bandit feedback = partial feedback, results for some but not necessarily for others
 	- just like the gating problem at teiko!
-	- contextual bandit algorithms balance showing users things they will like known from data acquired with things they might like to fill data holes
+	- contextual bandit algorithms balance showing users things they will like known from data acquired with things they might like to fill data holes, as opposed to bandits for model evaluation
 	- exploration-exploitation tradeoff
 
 ch8: data distribution shifts + monitoring

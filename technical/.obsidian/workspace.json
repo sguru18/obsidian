@@ -57,7 +57,10 @@
               "state": {
                 "file": "Books/ML Systems (Chip Huyen)/main ideas.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "main ideas"
