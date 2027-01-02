@@ -1,8 +1,29 @@
+done!
+
+ch11: the human side of machine learning
+- ensure UX is good
+- she writes that the generalist data scientist is unrealistic for many, to know both about ML algos and prob and stats but also containerization and distributed processing and stuff. i'm the goat though so it's no worries
+- Netflix has a model where specialists who own a part of the project build tools to automate their jobs, so data scientists can own the whole process. this is quite funny to me at first, I wonder how well it works
+- the strava case study is very interesting, they unintentionally released information potentially compromising military locations. but it's so hard to think of this as a developer at strava or something. from their pov the user defined privacy zones feature should solve this exact problem. but it's useless if no one used it. reading and turning these options off has to be built into the UX I guess. like having their first activities not sharable or not path-recordable by default so they have to turn those on and find out why they're disabled to start with. but so inconvenient
+- interesting: "The idea behind differential privacy is that if the effect of making an arbitrary single substitution in the database is small enough, the query result cannot be used to infer much about any single individual, and therefore provides privacy."
+- compression disproportionately affects underrepresented features
+- evaluate early, a study from NASA shows that the cost of errors grows by an order of magnitude as project lifecycles progress
+
 ch10: infrastructure + tooling for MLOps
+- bringing ml to prod is dependent on infra more than anything else
 - fb in 2014 was generating 4mil gb of data per day. that's insane
 - infra = {storage + compute, resource management (schedule + manage workflows), ML platform (monitoring tools), dev environment}
 - FLOP utilization rate is perhaps the most important evaluation for a workload
-stopped at from dev to prod: containers
+- talked about cloud vs local for storage + compute + dev env. and standardization of dev env
+- docker image is the result of running all of the instruction in a Dockerfile, running this image gives you a Docker container. 
+	- dockerfile = recipe to make a mold (image), with which you can create many instances (containers)
+	- docker compose can manage different containers if they're all on the same host
+	- kubernetes (an orchestrator) is needed when containers run on their own hosts
+- scheduler = when to run jobs, usually used for periodical jobs whereas orchestrator = where to get the resources, usually used for server that responds to requests
+- there are a few generations of schedulers, i.e. Airflow --> Prefect + Argo --> Metaflow + Kubeflow. last gen notably abstracts away dev vs prod
+- feature stores are not very developed nor consolidated as other parts of the stack, many companies just make their own
+- build vs buy decision obviously important here
+- 
 
 ch9: continual learning and test in production
 - stateful training = model starts from a checkpoint and continues training on new data
